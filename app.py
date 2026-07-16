@@ -1,47 +1,69 @@
 """
-OpenRig - Simulador educacional de engenharia de petróleo.
+OpenRig — simulador educacional de engenharia de petróleo.
 
 Um app Streamlit com módulos independentes, cada um ensinando um conceito
 de perfuração ou produção através de uma simulação interativa. Pensado para
-estudantes que nao tem acesso a softwares comerciais caros (Petrel, etc.)
+estudantes que não têm acesso a softwares comerciais caros (Petrel, etc.)
 mas querem construir intuição sobre os conceitos fundamentais.
 
 Para rodar localmente:
     pip install -r requirements.txt
     streamlit run app.py
 
-Para adicionar um novo modulo:
+Para adicionar um novo módulo:
     1. Criar um arquivo em modules/nome_do_modulo.py com uma função render()
-    2. Importar aqui embaixo e adicionar uma entrada no dicionario MODULOS
+    2. Importar aqui embaixo e adicionar uma entrada no dicionário MODULOS
 """
 
-from modules import kick_tolerance, production_decline
 import streamlit as st
 
-from modules import drilling_hydrostatic
+from modules import drilling_hydrostatic, home, kick_tolerance, production_decline
 
 st.set_page_config(
-    page_title="OpenRig - Simulador de Engenharia de petróleo",
+    page_title="OpenRig",
     page_icon=":material/oil_barrel:",
     layout="wide",
 )
 
+# Identidade visual: paleta consistente com os gráficos dos módulos
+# (teal para seguro/positivo, coral/bordô para alerta, navy de fundo)
+CUSTOM_CSS = """
+<style>
+    section[data-testid="stSidebar"] {
+        border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    section[data-testid="stSidebar"] h1 {
+        font-size: 22px !important;
+        margin-bottom: 0 !important;
+    }
+    div[data-testid="stMetricValue"] {
+        color: #0F6E56;
+    }
+    .stRadio [role="radiogroup"] label {
+        padding: 4px 0;
+    }
+</style>
+"""
+
 MODULOS = {
-    "Perfuração — pressao hidrostatica e peso de lama": drilling_hydrostatic,
+    "Início": home,
+    "Perfuração — pressão hidrostática e peso de lama": drilling_hydrostatic,
     "Perfuração — kick tolerance": kick_tolerance,
-    "produção — curva de declinio (Arps)": production_decline,
+    "Produção — curva de declínio (Arps)": production_decline,
 }
 
 
 def main():
-    st.sidebar.title("OpensRig - Simulador de petróleo")
-    st.sidebar.caption("Ferramenta educacional de engenharia de petróleo, feita em Python.")
+    st.html(CUSTOM_CSS)
 
-    escolha = st.sidebar.radio("Escolha um modulo", list(MODULOS.keys()))
+    st.sidebar.title("🛢️ OpenRig")
+    st.sidebar.caption("Engenharia de petróleo, simulada em Python — de graça e de código aberto.")
+
+    escolha = st.sidebar.radio("Navegar", list(MODULOS.keys()))
     st.sidebar.divider()
     st.sidebar.markdown(
         "Feito para estudantes sem acesso a softwares comerciais caros. "
-        "Codigo aberto — sinta-se livre para estudar, adaptar e contribuir."
+        "Código aberto — sinta-se livre para estudar, adaptar e contribuir."
     )
 
     MODULOS[escolha].render()
