@@ -1,0 +1,18 @@
+# Ambiente virtual
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Ambiente / editor
+.env
+.DS_Store
+.vscode/
+.idea/

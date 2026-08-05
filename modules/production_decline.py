@@ -20,6 +20,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from modules import query_state as qs
+
 
 def vazao_arps(qi: float, di: float, b: float, tempos: np.ndarray) -> np.ndarray:
     """
@@ -59,16 +61,23 @@ def render():
     col_controles, col_grafico = st.columns([1, 2])
 
     with col_controles:
-        qi = st.slider("Vazão inicial (bbl/dia)", 100, 5000, 1200, step=50)
-        di = st.slider(
-            "Taxa de declínio inicial (% ao ano)", 5, 80, 30, step=1,
+        qi = st.slider(
+            "Vazão inicial (bbl/dia)", 100, 5000, qs.get_int("dec_qi", 1200), step=50
+        )
+        di_percent = st.slider(
+            "Taxa de declínio inicial (% ao ano)", 5, 80, qs.get_int("dec_di", 30), step=1,
             help="Quão rápido a produção cai logo no início da vida do poço.",
-        ) / 100
+        )
+        di = di_percent / 100
         vazao_limite = st.slider(
-            "Vazão econômica limite (bbl/dia)", 10, 500, 100, step=10,
+            "Vazão econômica limite (bbl/dia)", 10, 500, qs.get_int("dec_qlim", 100), step=10,
             help="Abaixo disso, o poço deixa de ser economicamente viável.",
         )
-        horizonte = st.slider("Horizonte de análise (anos)", 5, 40, 20)
+        horizonte = st.slider(
+            "Horizonte de análise (anos)", 5, 40, qs.get_int("dec_hz", 20)
+        )
+        qs.set_params(dec_qi=qi, dec_di=di_percent, dec_qlim=vazao_limite, dec_hz=horizonte)
+        qs.share_caption()
 
     tempos = np.linspace(0, horizonte, 300)
 

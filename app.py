@@ -52,6 +52,16 @@ MODULOS = {
     "Produção — curva de declínio (Arps)": production_decline,
 }
 
+# Slug curto de cada módulo para a URL (?modulo=kick-tolerance), assim um link
+# compartilhado abre direto na página certa, não sempre no Início.
+MODULO_SLUGS = {
+    "Início": "inicio",
+    "Perfuração — pressão hidrostática e peso de lama": "hidrostatica",
+    "Perfuração — kick tolerance": "kick-tolerance",
+    "Produção — curva de declínio (Arps)": "declinio",
+}
+SLUG_PARA_MODULO = {slug: nome for nome, slug in MODULO_SLUGS.items()}
+
 
 def main():
     st.html(CUSTOM_CSS)
@@ -59,7 +69,12 @@ def main():
     st.sidebar.title("🛢️ OpenRig")
     st.sidebar.caption("Engenharia de petróleo, simulada em Python — de graça e de código aberto.")
 
-    escolha = st.sidebar.radio("Navegar", list(MODULOS.keys()))
+    slug_atual = st.query_params.get("modulo")
+    modulo_inicial = SLUG_PARA_MODULO.get(slug_atual, "Início")
+    indice_inicial = list(MODULOS.keys()).index(modulo_inicial)
+
+    escolha = st.sidebar.radio("Navegar", list(MODULOS.keys()), index=indice_inicial)
+    st.query_params["modulo"] = MODULO_SLUGS[escolha]
     st.sidebar.divider()
     st.sidebar.markdown(
         "Feito para estudantes sem acesso a softwares comerciais caros. "

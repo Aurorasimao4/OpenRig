@@ -31,6 +31,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from modules import query_state as qs
+
 
 def maasp(grad_fratura: float, peso_lama: float, profundidade_sapato: float) -> float:
     """Maximum Allowable Annular Surface Pressure, em psi."""
@@ -65,21 +67,28 @@ def render():
     with col_controles:
         profundidade_sapato = st.slider(
             "Profundidade do sapato do revestimento (ft)",
-            1000, 12000, 6000, step=250,
+            1000, 12000, qs.get_int("kt_shoe", 6000), step=250,
         )
-        peso_lama = st.slider("Peso de lama atual (ppg)", 8.0, 18.0, 12.0, step=0.1)
+        peso_lama = st.slider(
+            "Peso de lama atual (ppg)", 8.0, 18.0, qs.get_float("kt_mw", 12.0), step=0.1
+        )
         grad_fratura = st.slider(
             "Gradiente de fratura no sapato (ppg equivalente)",
-            10.0, 20.0, 15.5, step=0.1,
+            10.0, 20.0, qs.get_float("kt_fg", 15.5), step=0.1,
         )
         grad_kick = st.slider(
-            "Gradiente do fluido de kick (ppg)", 1.0, 9.0, 2.0, step=0.5,
+            "Gradiente do fluido de kick (ppg)", 1.0, 9.0, qs.get_float("kt_kg", 2.0), step=0.5,
             help="Gás ~ 2 ppg. Influxo de água salgada pode ser bem mais denso.",
         )
         capacidade_anular = st.slider(
-            "Capacidade anular (bbl por ft)", 0.02, 0.20, 0.08, step=0.01,
+            "Capacidade anular (bbl por ft)", 0.02, 0.20, qs.get_float("kt_cap", 0.08), step=0.01,
             help="Depende do diâmetro do poço e do comando/coluna de perfuração.",
         )
+        qs.set_params(
+            kt_shoe=profundidade_sapato, kt_mw=peso_lama, kt_fg=grad_fratura,
+            kt_kg=grad_kick, kt_cap=capacidade_anular,
+        )
+        qs.share_caption()
 
     margem_atual = maasp(grad_fratura, peso_lama, profundidade_sapato)
     tolerancia_atual = kick_tolerance_bbl(

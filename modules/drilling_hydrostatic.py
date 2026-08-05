@@ -23,6 +23,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from modules import query_state as qs
+
 CONSTANTE_GRADIENTE = 0.052  # psi por ft, por ppg de peso de lama
 
 
@@ -57,21 +59,28 @@ def render():
 
     with col_controles:
         profundidade_max = st.slider(
-            "Profundidade do poço (ft)", min_value=1000, max_value=15000, value=8000, step=500
+            "Profundidade do poço (ft)", min_value=1000, max_value=15000,
+            value=qs.get_int("hid_prof", 8000), step=500,
         )
         peso_lama = st.slider(
-            "Peso de lama (ppg)", min_value=8.0, max_value=18.0, value=11.0, step=0.1
+            "Peso de lama (ppg)", min_value=8.0, max_value=18.0,
+            value=qs.get_float("hid_mw", 11.0), step=0.1,
         )
         gradiente_poros = st.slider(
             "Gradiente de pressão de poros (ppg equivalente)",
-            min_value=8.0, max_value=14.0, value=9.5, step=0.1,
+            min_value=8.0, max_value=14.0, value=qs.get_float("hid_pp", 9.5), step=0.1,
             help="Pressão natural do fluido dentro da formação, em peso de lama equivalente.",
         )
         gradiente_fratura = st.slider(
             "Gradiente de pressão de fratura (ppg equivalente)",
-            min_value=12.0, max_value=20.0, value=15.0, step=0.1,
+            min_value=12.0, max_value=20.0, value=qs.get_float("hid_fp", 15.0), step=0.1,
             help="Pressão que, se ultrapassada, racha a formação.",
         )
+        qs.set_params(
+            hid_prof=profundidade_max, hid_mw=peso_lama,
+            hid_pp=gradiente_poros, hid_fp=gradiente_fratura,
+        )
+        qs.share_caption()
 
     profundidades = np.linspace(0, profundidade_max, 200)
     pressao_poco = CONSTANTE_GRADIENTE * peso_lama * profundidades
