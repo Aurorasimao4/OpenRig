@@ -35,7 +35,8 @@ def render():
 
     st.markdown("### Módulos disponíveis")
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2 = st.columns(2)
+    col3, col4 = st.columns(2)
 
     with col1:
         st.markdown("#### 🔩 Pressão hidrostática")
@@ -59,6 +60,15 @@ def render():
         st.markdown(
             "Como a produção de um poço cai ao longo do tempo nos três modelos "
             "clássicos de Arps, e quando ele deixa de ser viável."
+        )
+
+    with col4:
+        st.markdown("#### 🔀 Análise nodal")
+        st.caption("Produção")
+        st.markdown(
+            "Como a curva de entrega do reservatório (IPR) e a curva de "
+            "exigência da coluna de produção (VLP) se cruzam para definir a "
+            "vazão real do poço."
         )
 
     st.divider()

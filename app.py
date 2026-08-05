@@ -17,7 +17,7 @@ Para adicionar um novo módulo:
 
 import streamlit as st
 
-from modules import drilling_hydrostatic, home, kick_tolerance, production_decline
+from modules import drilling_hydrostatic, home, kick_tolerance, nodal_analysis, production_decline
 
 st.set_page_config(
     page_title="OpenRig",
@@ -50,6 +50,7 @@ MODULOS = {
     "Perfuração — pressão hidrostática e peso de lama": drilling_hydrostatic,
     "Perfuração — kick tolerance": kick_tolerance,
     "Produção — curva de declínio (Arps)": production_decline,
+    "Produção — análise nodal (simplificada)": nodal_analysis,
 }
 
 # Slug curto de cada módulo para a URL (?modulo=kick-tolerance), assim um link
@@ -59,6 +60,7 @@ MODULO_SLUGS = {
     "Perfuração — pressão hidrostática e peso de lama": "hidrostatica",
     "Perfuração — kick tolerance": "kick-tolerance",
     "Produção — curva de declínio (Arps)": "declinio",
+    "Produção — análise nodal (simplificada)": "nodal",
 }
 SLUG_PARA_MODULO = {slug: nome for nome, slug in MODULO_SLUGS.items()}
 

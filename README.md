@@ -21,6 +21,9 @@ centrais em simulações visuais e gratuitas, de código aberto.
 3. **Produção — curva de declínio (Arps)**: compara os três modelos clássicos
    de declínio de produção (exponencial, hiperbólico, harmônico) e estima
    quando um poço atinge o limite econômico.
+4. **Produção — análise nodal (simplificada)**: cruza a curva de entrega do
+   reservatório (IPR, modelo de Vogel) com a curva de exigência da coluna
+   de produção (VLP) para achar a vazão real de operação do poço.
 
 ## Como rodar
 
@@ -48,7 +51,7 @@ nem de nenhuma configuração extra.
 
 ## Próximos passos
 
-- Módulo de produção: análise nodal simplificada
+- Módulo de perfuração: well control (kill sheet)
 - Exportar relatórios em PDF/CSV por sessão de estudo
 - Traduzir a interface para inglês (alcance internacional)
 - Exercícios com correção automática em cada módulo
