@@ -10,7 +10,6 @@ def render():
     st.html(
         """
         <div style="padding: 8px 0 24px 0;">
-            <h1 style="margin-bottom: 4px;">🛢️ OpenRig</h1>
             <p style="font-size: 18px; color: #9a9890; margin-top: 0;">
                 Simulações interativas de engenharia de petróleo, gratuitas e de código aberto.
             </p>
@@ -39,7 +38,7 @@ def render():
     col3, col4 = st.columns(2)
 
     with col1:
-        st.markdown("#### 🔩 Pressão hidrostática")
+        st.markdown("Pressão hidrostática")
         st.caption("Perfuração")
         st.markdown(
             "Como o peso de lama controla a pressão no poço, e o que acontece "
@@ -47,7 +46,7 @@ def render():
         )
 
     with col2:
-        st.markdown("#### ⚠️ Kick tolerance")
+        st.markdown("Kick tolerance")
         st.caption("Perfuração")
         st.markdown(
             "Quanto de influxo o poço aguenta receber com segurança — e por que "
@@ -55,7 +54,7 @@ def render():
         )
 
     with col3:
-        st.markdown("#### 📉 Curva de declínio")
+        st.markdown("Curva de declínio")
         st.caption("Produção")
         st.markdown(
             "Como a produção de um poço cai ao longo do tempo nos três modelos "
@@ -63,7 +62,7 @@ def render():
         )
 
     with col4:
-        st.markdown("#### 🔀 Análise nodal")
+        st.markdown("Análise nodal")
         st.caption("Produção")
         st.markdown(
             "Como a curva de entrega do reservatório (IPR) e a curva de "
