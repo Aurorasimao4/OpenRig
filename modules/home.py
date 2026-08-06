@@ -38,7 +38,7 @@ def render():
     col3, col4 = st.columns(2)
 
     with col1:
-        st.markdown("Pressão hidrostática")
+        st.markdown("#### Pressão hidrostática")
         st.caption("Perfuração")
         st.markdown(
             "Como o peso de lama controla a pressão no poço, e o que acontece "

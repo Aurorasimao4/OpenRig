@@ -105,7 +105,7 @@ TEXTOS = {
             ajustar os três modelos aos dados históricos reais de produção
             antes de escolher qual usar para prever o futuro do poço.
             """,
-        "exp_quiz": "📝 Exercícios",
+        "exp_quiz": "Exercícios",
         "quiz_q1": "Para os mesmos qi e Di, qual dos três modelos leva mais tempo para atingir o limite econômico?",
         "quiz_q1_correta": 2,
         "quiz_q1_explicacao": (
@@ -176,7 +176,7 @@ TEXTOS = {
             usually fit all three models to real historical production data
             before choosing which one to use to forecast the well's future.
             """,
-        "exp_quiz": "📝 Exercises",
+        "exp_quiz": "Exercises",
         "quiz_q1": "For the same qi and Di, which of the three models takes longest to reach the economic limit?",
         "quiz_q1_correta": 2,
         "quiz_q1_explicacao": (
