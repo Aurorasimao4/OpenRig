@@ -1,5 +1,5 @@
 # OpenRig - Simulador educacional de engenharia de petróleo
-
+# https://openrig.streamlit.app/?lang=pt&modulo=inicio
 Ferramenta interativa em Python (Streamlit) para ensinar conceitos fundamentais
 de perfuração e produção de petróleo — pensada para facilitar os estudantes a visualizarem como funcionam as funções chave das lições de Perfuração e Produção.
 
